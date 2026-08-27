@@ -1,20 +1,33 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from "react";
+import HomeScreen from "./src/screens/HomeScreen";
+import CameraScreen from "./src/screens/CameraScreen";
+import PreviewScreen from "./src/screens/PreviewScreen";
 
 export default function App() {
+  const [tela, setTela] = useState("home"); // "home" | "camera" | "preview"
+  const [photo, setPhoto] = useState(null);
+  const [coords, setCoords] = useState(null);
+
+  function handleCaptured(pic, loc) {
+    setPhoto(pic);
+    setCoords(loc);
+    setTela("preview");
+  }
+
+  if (tela === "home") {
+    return <HomeScreen onStart={() => setTela("camera")} />;
+  }
+
+  if (tela === "camera") {
+    return <CameraScreen onCaptured={handleCaptured} />;
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <PreviewScreen
+      photo={photo}
+      coords={coords}
+      onRetake={() => setTela("camera")}
+      onHome={() => setTela("home")}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
