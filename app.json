@@ -11,33 +11,10 @@
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true,
-      "infoPlist": {
-        "NSCameraUsageDescription": "Precisamos da câmera para você tirar a foto do local.",
-        "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização para marcar onde a foto foi tirada."
-      }
+      "supportsTablet": true
     },
     "android": {
-      "package": "com.example.meuapp",
-      "permissions": [
-        "CAMERA",
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION"
-      ]
-    },
-    "plugins": [
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "Precisamos da câmera para você tirar a foto do local."
-        }
-      ],
-      [
-        "expo-location",
-        {
-          "locationAlwaysAndWhenInUsePermission": "Precisamos da sua localização para marcar onde a foto foi tirada."
-        }
-      ]
-    ]
+      "package": "com.example.meuapp"
+    }
   }
 }

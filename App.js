@@ -1,33 +1,48 @@
-import React, { useState } from "react";
-import HomeScreen from "./src/screens/HomeScreen";
-import CameraScreen from "./src/screens/CameraScreen";
-import PreviewScreen from "./src/screens/PreviewScreen";
+import React from "react";
+import { StatusBar } from "expo-status-bar";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+
+import HomeScreen from "./src/screens/Home";
+import TabelaScreen from "./src/screens/Tabela";
+import TimeScreen from "./src/screens/Time";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
-  const [tela, setTela] = useState("home"); // "home" | "camera" | "preview"
-  const [photo, setPhoto] = useState(null);
-  const [coords, setCoords] = useState(null);
-
-  function handleCaptured(pic, loc) {
-    setPhoto(pic);
-    setCoords(loc);
-    setTela("preview");
-  }
-
-  if (tela === "home") {
-    return <HomeScreen onStart={() => setTela("camera")} />;
-  }
-
-  if (tela === "camera") {
-    return <CameraScreen onCaptured={handleCaptured} />;
-  }
-
-  return (
-    <PreviewScreen
-      photo={photo}
-      coords={coords}
-      onRetake={() => setTela("camera")}
-      onHome={() => setTela("home")}
-    />
-  );
+    return (
+        <SafeAreaProvider>
+            <NavigationContainer>
+                <StatusBar style="light" />
+                <Stack.Navigator
+                    initialRouteName="Home"
+                    screenOptions={{
+                        headerStyle: { backgroundColor: "#18211B" },
+                        headerTintColor: "#FFFFFF",
+                        headerTitleStyle: { fontWeight: "700" },
+                    }}
+                >
+                    <Stack.Screen
+                        name="Home"
+                        component={HomeScreen}
+                        options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                        name="Tabela"
+                        component={TabelaScreen}
+                        options={{ title: "Tabela do Brasileirão" }}
+                    />
+                    <Stack.Screen
+                        name="Time"
+                        component={TimeScreen}
+                        getId={({ params }) => String(params?.timeId)}
+                        options={({ route }) => ({
+                            title: route.params?.nome ?? "Time",
+                        })}
+                    />
+                </Stack.Navigator>
+            </NavigationContainer>
+        </SafeAreaProvider>
+    );
 }
